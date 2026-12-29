@@ -83,7 +83,11 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button { -webkit-appe
 .roles a { display:flex; flex-direction:column; text-align:center; line-height:1.3; align-items:center; padding:1.3rem .3rem 1.18rem; height:100%; color:var(--ink); text-decoration:none; border-radius:1rem; overflow-wrap:anywhere }
 .roles a:hover,.roles a:focus-visible { background:var(--hover) }
 .roles a:hover .role-title,.roles a:focus-visible .role-title { text-decoration:underline; color:var(--link) }
-.medal { width:2.76rem; height:2.76rem; margin-bottom:.62rem }
+.medal { width:2.76rem; height:2.76rem; margin-bottom:.62rem; object-fit:contain }
+/* Keep the pale Discord artwork legible on white and high-contrast surfaces. */
+@media(prefers-color-scheme:light), (forced-colors:active) {
+  .medal { background:#171f31; border-radius:26%; padding:.34rem }
+}
 .role-title { font-weight:625; font-size:.94rem; letter-spacing:-.019em }
 .role-level { color:var(--muted); font-size:.90rem; margin-top:.18rem }
 .download,.table-end,.modal-footer { font-size:.96rem; font-weight:550 }
@@ -240,5 +244,5 @@ html:has(dialog[open]) { overflow:hidden }
   thead th { position:static }
   .roles { display:grid }
   .roles a { padding:.6rem 0; display:flex; align-items:center }
-  .roles svg { display:none }
+  .roles .medal { display:none }
 }
