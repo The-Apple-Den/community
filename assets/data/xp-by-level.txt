@@ -1,0 +1,142 @@
+The Apple Den — XP by level
+XP means experience points. Each line gives the total XP needed to reach that level.
+Each line also gives the extra XP needed to move up from the previous level.
+Calculated using Carl-bot’s leveling formula at https://docs.carl.gg/levels.md
+
+Level 1 — 100 XP total. 100 XP from level 0.
+Level 2 — 255 XP total. 155 XP from level 1.
+Level 3 (Apple Seed) — 475 XP total. 220 XP from level 2.
+Level 4 — 770 XP total. 295 XP from level 3.
+Level 5 — 1,150 XP total. 380 XP from level 4.
+Level 6 — 1,625 XP total. 475 XP from level 5.
+Level 7 — 2,205 XP total. 580 XP from level 6.
+Level 8 — 2,900 XP total. 695 XP from level 7.
+Level 9 — 3,720 XP total. 820 XP from level 8.
+Level 10 (Apple Fan) — 4,675 XP total. 955 XP from level 9.
+
+Level 11 — 5,775 XP total. 1,100 XP from level 10.
+Level 12 — 7,030 XP total. 1,255 XP from level 11.
+Level 13 — 8,450 XP total. 1,420 XP from level 12.
+Level 14 — 10,045 XP total. 1,595 XP from level 13.
+Level 15 — 11,825 XP total. 1,780 XP from level 14.
+Level 16 — 13,800 XP total. 1,975 XP from level 15.
+Level 17 — 15,980 XP total. 2,180 XP from level 16.
+Level 18 — 18,375 XP total. 2,395 XP from level 17.
+Level 19 — 20,995 XP total. 2,620 XP from level 18.
+Level 20 — 23,850 XP total. 2,855 XP from level 19.
+
+Level 21 — 26,950 XP total. 3,100 XP from level 20.
+Level 22 — 30,305 XP total. 3,355 XP from level 21.
+Level 23 — 33,925 XP total. 3,620 XP from level 22.
+Level 24 — 37,820 XP total. 3,895 XP from level 23.
+Level 25 (Apple Enthusiast) — 42,000 XP total. 4,180 XP from level 24.
+Level 26 — 46,475 XP total. 4,475 XP from level 25.
+Level 27 — 51,255 XP total. 4,780 XP from level 26.
+Level 28 — 56,350 XP total. 5,095 XP from level 27.
+Level 29 — 61,770 XP total. 5,420 XP from level 28.
+Level 30 — 67,525 XP total. 5,755 XP from level 29.
+
+Level 31 — 73,625 XP total. 6,100 XP from level 30.
+Level 32 — 80,080 XP total. 6,455 XP from level 31.
+Level 33 — 86,900 XP total. 6,820 XP from level 32.
+Level 34 — 94,095 XP total. 7,195 XP from level 33.
+Level 35 — 101,675 XP total. 7,580 XP from level 34.
+Level 36 — 109,650 XP total. 7,975 XP from level 35.
+Level 37 — 118,030 XP total. 8,380 XP from level 36.
+Level 38 — 126,825 XP total. 8,795 XP from level 37.
+Level 39 — 136,045 XP total. 9,220 XP from level 38.
+Level 40 — 145,700 XP total. 9,655 XP from level 39.
+
+Level 41 — 155,800 XP total. 10,100 XP from level 40.
+Level 42 — 166,355 XP total. 10,555 XP from level 41.
+Level 43 — 177,375 XP total. 11,020 XP from level 42.
+Level 44 — 188,870 XP total. 11,495 XP from level 43.
+Level 45 — 200,850 XP total. 11,980 XP from level 44.
+Level 46 — 213,325 XP total. 12,475 XP from level 45.
+Level 47 — 226,305 XP total. 12,980 XP from level 46.
+Level 48 — 239,800 XP total. 13,495 XP from level 47.
+Level 49 — 253,820 XP total. 14,020 XP from level 48.
+Level 50 (Apple Genius) — 268,375 XP total. 14,555 XP from level 49.
+
+Level 51 — 283,475 XP total. 15,100 XP from level 50.
+Level 52 — 299,130 XP total. 15,655 XP from level 51.
+Level 53 — 315,350 XP total. 16,220 XP from level 52.
+Level 54 — 332,145 XP total. 16,795 XP from level 53.
+Level 55 — 349,525 XP total. 17,380 XP from level 54.
+Level 56 — 367,500 XP total. 17,975 XP from level 55.
+Level 57 — 386,080 XP total. 18,580 XP from level 56.
+Level 58 — 405,275 XP total. 19,195 XP from level 57.
+Level 59 — 425,095 XP total. 19,820 XP from level 58.
+Level 60 — 445,550 XP total. 20,455 XP from level 59.
+
+Level 61 — 466,650 XP total. 21,100 XP from level 60.
+Level 62 — 488,405 XP total. 21,755 XP from level 61.
+Level 63 — 510,825 XP total. 22,420 XP from level 62.
+Level 64 — 533,920 XP total. 23,095 XP from level 63.
+Level 65 — 557,700 XP total. 23,780 XP from level 64.
+Level 66 — 582,175 XP total. 24,475 XP from level 65.
+Level 67 — 607,355 XP total. 25,180 XP from level 66.
+Level 68 — 633,250 XP total. 25,895 XP from level 67.
+Level 69 — 659,870 XP total. 26,620 XP from level 68.
+Level 70 — 687,225 XP total. 27,355 XP from level 69.
+
+Level 71 — 715,325 XP total. 28,100 XP from level 70.
+Level 72 — 744,180 XP total. 28,855 XP from level 71.
+Level 73 — 773,800 XP total. 29,620 XP from level 72.
+Level 74 — 804,195 XP total. 30,395 XP from level 73.
+Level 75 (Apple President) — 835,375 XP total. 31,180 XP from level 74.
+Level 76 — 867,350 XP total. 31,975 XP from level 75.
+Level 77 — 900,130 XP total. 32,780 XP from level 76.
+Level 78 — 933,725 XP total. 33,595 XP from level 77.
+Level 79 — 968,145 XP total. 34,420 XP from level 78.
+Level 80 — 1,003,400 XP total. 35,255 XP from level 79.
+
+Level 81 — 1,039,500 XP total. 36,100 XP from level 80.
+Level 82 — 1,076,455 XP total. 36,955 XP from level 81.
+Level 83 — 1,114,275 XP total. 37,820 XP from level 82.
+Level 84 — 1,152,970 XP total. 38,695 XP from level 83.
+Level 85 — 1,192,550 XP total. 39,580 XP from level 84.
+Level 86 — 1,233,025 XP total. 40,475 XP from level 85.
+Level 87 — 1,274,405 XP total. 41,380 XP from level 86.
+Level 88 — 1,316,700 XP total. 42,295 XP from level 87.
+Level 89 — 1,359,920 XP total. 43,220 XP from level 88.
+Level 90 — 1,404,075 XP total. 44,155 XP from level 89.
+
+Level 91 — 1,449,175 XP total. 45,100 XP from level 90.
+Level 92 — 1,495,230 XP total. 46,055 XP from level 91.
+Level 93 — 1,542,250 XP total. 47,020 XP from level 92.
+Level 94 — 1,590,245 XP total. 47,995 XP from level 93.
+Level 95 — 1,639,225 XP total. 48,980 XP from level 94.
+Level 96 — 1,689,200 XP total. 49,975 XP from level 95.
+Level 97 — 1,740,180 XP total. 50,980 XP from level 96.
+Level 98 — 1,792,175 XP total. 51,995 XP from level 97.
+Level 99 — 1,845,195 XP total. 53,020 XP from level 98.
+Level 100 (Apple CEO) — 1,899,250 XP total. 54,055 XP from level 99.
+
+Level 101 — 1,954,350 XP total. 55,100 XP from level 100.
+Level 102 — 2,010,505 XP total. 56,155 XP from level 101.
+Level 103 — 2,067,725 XP total. 57,220 XP from level 102.
+Level 104 — 2,126,020 XP total. 58,295 XP from level 103.
+Level 105 — 2,185,400 XP total. 59,380 XP from level 104.
+Level 106 — 2,245,875 XP total. 60,475 XP from level 105.
+Level 107 — 2,307,455 XP total. 61,580 XP from level 106.
+Level 108 — 2,370,150 XP total. 62,695 XP from level 107.
+Level 109 — 2,433,970 XP total. 63,820 XP from level 108.
+Level 110 — 2,498,925 XP total. 64,955 XP from level 109.
+
+Level 111 — 2,565,025 XP total. 66,100 XP from level 110.
+Level 112 — 2,632,280 XP total. 67,255 XP from level 111.
+Level 113 — 2,700,700 XP total. 68,420 XP from level 112.
+Level 114 — 2,770,295 XP total. 69,595 XP from level 113.
+Level 115 — 2,841,075 XP total. 70,780 XP from level 114.
+Level 116 — 2,913,050 XP total. 71,975 XP from level 115.
+Level 117 — 2,986,230 XP total. 73,180 XP from level 116.
+Level 118 — 3,060,625 XP total. 74,395 XP from level 117.
+Level 119 — 3,136,245 XP total. 75,620 XP from level 118.
+Level 120 — 3,213,100 XP total. 76,855 XP from level 119.
+
+Level 121 — 3,291,200 XP total. 78,100 XP from level 120.
+Level 122 — 3,370,555 XP total. 79,355 XP from level 121.
+Level 123 — 3,451,175 XP total. 80,620 XP from level 122.
+Level 124 — 3,533,070 XP total. 81,895 XP from level 123.
+Level 125 (Apple Chairman) — 3,616,250 XP total. 83,180 XP from level 124.
