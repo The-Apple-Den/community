@@ -6,7 +6,7 @@ Community resources for The Apple Den Discord server.
 
 Use `/level member` in **#bot-commands** to check your level. Type `?xp` to see the level chart.
 
-[Read the XP totals for levels 1 to 125](assets/data/xp-by-level.txt) or [open the full-size chart](assets/images/xp-by-level.png).
+[Look up a level and explore all 125 XP totals](https://the-apple-den.github.io/community/xp/) · [Plain text](assets/data/xp-by-level.txt) · [Full-size chart](assets/images/xp-by-level.png)
 
 Each level takes more experience points (XP) than the last. The table shows the total XP needed to earn each role.
 
