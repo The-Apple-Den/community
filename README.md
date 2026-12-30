@@ -42,3 +42,17 @@ GitHub Pages serves this repository as static files. No build step is required. 
 4. Review the staged files for public release. Keep private exports, moderation settings, credentials and staff notes out of this repository. After deployment, open the published links and check both downloads.
 
 The shared navigation and page styles live in `assets/site.css`. The guide layout and section navigation use `assets/guides.css` and `assets/guides.js`. The XP lookup reads its values directly from the table in `xp/index.html`.
+
+## Automated checks
+
+Run these checks from the repository root with Node.js 22 or later and Python 3.12. For PDF checks, install `lxml==6.1.1` and `pypdf==6.21.4` in a Python virtual environment.
+
+```sh
+python tests/site.py
+node --test tests/xp.test.cjs
+python tests/guides.py .
+```
+
+The **Community checks** workflow runs these tests on pull requests to `main` and pushes to `main`. The PDF checks include the ModMail link in each guide. To compare the public site with a release, run `python tests/site.py --live` locally from a clean copy of the deployed revision after Pages finishes publishing.
+
+Keep the manual checks above. Automated tests cover structure and selected content. A person should still review wording, layout, reading order and screen reader behavior.
