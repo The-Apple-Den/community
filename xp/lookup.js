@@ -101,6 +101,8 @@
   function syncRow() {
     const match = location.hash.match(/^#level-([1-9][0-9]{0,2})$/);
     if (!match || !rows[Number(match[1])-1]) return;
+    clearTimeout(timer);
+    announcement.textContent = '';
     input.value = match[1];
     showLevel(false);
     byId('level-' + match[1]).focus({ preventScroll:true });
@@ -110,6 +112,13 @@
   showLevel(false);
   syncRow();
   window.addEventListener('hashchange', syncRow);
+  // Re-selecting the current role does not fire hashchange.
+  document.querySelectorAll('.roles a, #jump').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.hash === location.hash) syncRow();
+    });
+  });
   window.addEventListener('resize', () => drawMarker(rows[lastLevel-1]));
 
   const expand = byId('expand');

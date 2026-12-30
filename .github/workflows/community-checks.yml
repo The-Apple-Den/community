@@ -1,0 +1,29 @@
+name: Community checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guides:
+    name: Guides and XP
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check pages, navigation and downloads
+        run: python3 tests/site.py
+      - name: Check XP levels, milestones and interactions
+        run: node --test tests/xp.test.cjs
+      - name: Check PDF structure, links and revision dates
+        run: |
+          python3 -m venv "$RUNNER_TEMP/guides"
+          "$RUNNER_TEMP/guides/bin/python" -m pip install --only-binary=:all: lxml==6.1.1 pypdf==6.21.4
+          "$RUNNER_TEMP/guides/bin/python" tests/guides.py .
