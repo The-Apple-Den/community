@@ -1,0 +1,65 @@
+/* Native fonts and a system-selected palette keep the page usable offline. */
+:root {
+  color-scheme:light dark;
+  --canvas:#f6f7fa; --paper:#fff; --ink:#171b26; --muted:#545f73; --edge:#dfe3ec;
+  --link:#075ec6; --hover:#edf5ff; --nav:#fff; --chip:#e3efff; --head:#edf0f6; --accent:#0065e2;
+  --line:0 2px 5px #14234305,0 6px 18px #14234303;
+}
+@media(prefers-color-scheme:dark){
+  :root {
+    --canvas:#0d1016; --paper:#171b23; --ink:#f2f5fc; --muted:#b5bfd2; --edge:#303847;
+    --link:#81beff; --hover:#223350; --nav:#11141a; --chip:#223c5c; --head:#202733; --accent:#99d0ff;
+    --line:none;
+  }
+}
+* { box-sizing:border-box }
+body { margin:0; font:1rem/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  background:var(--canvas); color:var(--ink); -webkit-font-smoothing:antialiased }
+h1,h2,h3,p,ul,ol,dl,dd { margin:0 }
+h1,h2,h3 { text-wrap:balance; line-height:1.14; font-weight:710; letter-spacing:-.035em }
+h1 { font-size:clamp(2.5rem,4.3vw,3.5rem); letter-spacing:-.048em }
+h2 { font-size:clamp(1.47rem,2.6vw,1.78rem) }
+a { color:var(--link); text-underline-offset:.21em; text-decoration-thickness:.07em }
+a:hover { text-decoration:underline }
+button,input { font:inherit; color:inherit; background:none; border:none; margin:0; padding:0 }
+button { cursor:pointer }
+:focus-visible { outline:3px solid var(--accent); outline-offset:4px; border-radius:.22rem }
+[tabindex="-1"]:focus:not(:focus-visible),main:focus { outline:none }
+.icon { width:1.12em; height:1.12em; vertical-align:-.17em; flex:none }
+.wrap { width:min(68rem,90%); margin-inline:auto }
+.sr,.skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.skip:focus { position:fixed; z-index:10; left:1rem; top:1rem; padding:.9rem; background:var(--paper) }
+
+header { background:var(--nav); border-bottom:1px solid var(--edge) }
+.bar,.name,.site-links,.site-links a,.discord { display:flex; align-items:center }
+.bar { min-height:4.55rem; justify-content:space-between; gap:1.4rem }
+.name { gap:.55rem; font-size:1.22rem; font-weight:700; letter-spacing:-.035em; color:var(--ink); text-decoration:none }
+.name img { width:1.94rem; height:1.94rem }
+.site-links { align-self:stretch; gap:clamp(1.5rem,3vw,2.2rem); font-size:.96rem; font-weight:560 }
+.site-links a { color:var(--muted); text-decoration:none; min-height:2.75rem; height:100%; position:relative }
+.site-links [aria-current],.site-links a:hover { color:var(--ink) }
+.site-links [aria-current]::after { content:""; position:absolute; bottom:0; height:3px; border-radius:3px; width:100%; background:var(--link) }
+.site-links a:focus-visible { outline-offset:-1px }
+.discord { gap:.35rem; font-weight:600; text-decoration:none; font-size:.96rem; min-height:2.75rem }
+.discord .icon { width:1em }
+footer { border-top:1px solid var(--edge); padding:1.8rem 0; color:var(--muted); text-align:center; font-size:.94rem }
+code { font-size:.94em; color:var(--ink); white-space:nowrap }
+@media(max-width:64rem) { .wrap { width:92% } }
+@media(max-width:47rem) {
+  .wrap { width:91% }
+  .bar { flex-wrap:wrap; gap:0 .6rem; padding-top:.36rem }
+  .name { font-size:1.08rem; gap:.35rem; min-height:2.75rem }
+  .name img { width:1.7rem; height:1.7rem }
+  .site-links { order:1; width:100%; justify-content:space-between; gap:0 .75rem; font-size:.93rem; flex-wrap:wrap }
+  .discord { font-size:.91rem }
+}
+@media(max-width:23rem) {
+  .name { font-size:1rem }
+  .site-links,.discord { font-size:.86rem }
+}
+@media(forced-colors:active) {
+  .site-links [aria-current] { text-decoration:underline }
+  .icon { stroke:currentColor }
+  a { text-decoration:underline }
+}
+@media print { header,.skip { display:none!important } }

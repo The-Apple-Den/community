@@ -1,46 +1,11 @@
-/* Native fonts and a system-selected palette keep the page usable offline. */
-:root {
-  color-scheme:light dark;
-  --canvas:#f6f7fa; --paper:#fff; --ink:#171b26; --muted:#545f73; --edge:#dfe3ec;
-  --link:#075ec6; --hover:#edf5ff; --nav:#fff; --chip:#e3efff; --head:#edf0f6; --accent:#0065e2;
-  --line:0 2px 5px #14234305,0 6px 18px #14234303;
-}
-@media(prefers-color-scheme:dark){
-  :root {
-    --canvas:#0d1016; --paper:#171b23; --ink:#f2f5fc; --muted:#b5bfd2; --edge:#303847;
-    --link:#81beff; --hover:#223350; --nav:#11141a; --chip:#223c5c; --head:#202733; --accent:#99d0ff;
-    --line:none;
-  }
-}
-* { box-sizing:border-box }
-body { margin:0; font:1rem/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
-  background:var(--canvas); color:var(--ink); -webkit-font-smoothing:antialiased }
-h1,h2,p,ul { margin:0 }
-h1,h2 { text-wrap:balance; line-height:1.14; font-weight:710; letter-spacing:-.035em }
-h1 { font-size:clamp(2.5rem,4.3vw,3.5rem); letter-spacing:-.048em }
-h2 { font-size:clamp(1.47rem,2.6vw,1.78rem) }
-a { color:var(--link); text-underline-offset:.21em; text-decoration-thickness:.07em }
-a:hover { text-decoration:underline }
-button,input { font:inherit; color:inherit; background:none; border:none; margin:0; padding:0 }
-button { cursor:pointer }
-:focus-visible { outline:3px solid var(--accent); outline-offset:4px; border-radius:.22rem }
-[tabindex="-1"]:focus:not(:focus-visible),main:focus { outline:none }
-.icon { width:1.12em; height:1.12em; vertical-align:-.17em; flex:none }
-.wrap { width:min(68rem,90%); margin-inline:auto }
-.sr,.skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
-.skip:focus { position:fixed; z-index:10; left:1rem; top:1rem; padding:.9rem; background:var(--paper) }
-header { background:var(--nav); border-bottom:1px solid var(--edge) }
-.bar,.name,nav,nav a,.controls,.stepper,.next,.table-header,.table-end,.modal-footer,.modal-header,.download,.table-end a,.modal-footer a,#jump,.expand { display:flex; align-items:center }
-.bar,.table-header,.table-end,.modal-footer,.modal-header { justify-content:space-between; gap:.65rem; flex-wrap:wrap }
-.bar { min-height:4.35rem; padding-block:.8rem }
-.name { gap:.55rem; font-size:1.22rem; font-weight:700; letter-spacing:-.035em }
-.name img { width:1.94rem; height:1.94rem }
-nav { gap:clamp(1.05rem,2.7vw,2.2rem); flex-wrap:wrap; font-size:.94rem; font-weight:560 }
-nav a,.download,.table-end a,.modal-footer a,#jump,.expand { min-height:2.5rem; text-decoration:none; gap:.38rem }
-nav a { color:var(--ink) }
-.discord { color:var(--link) }
-.discord .icon { width:1em }
-.intro { margin:clamp(1.8rem,3.55vw,3rem) 0 1.7rem }
+/* Shared colors, page typography, and navigation live in assets/site.css. */
+.controls,.stepper,.next,.table-header,.table-end,.modal-footer,.modal-header,.download,.table-end a,.modal-footer a,#jump,.expand { display:flex; align-items:center }
+.table-header,.table-end,.modal-footer,.modal-header { justify-content:space-between; gap:.65rem; flex-wrap:wrap }
+.download,.table-end a,.modal-footer a,#jump,.expand { min-height:2.5rem; text-decoration:none; gap:.38rem }
+.xp-links { display:flex; flex-wrap:wrap; gap:1.5rem; font-weight:560; margin-top:.44rem }
+.xp-links a { display:inline-flex; align-items:center; min-height:2.5rem; text-decoration:none }
+.xp-links a:hover { text-decoration:underline }
+.intro { margin:clamp(1.8rem,3.55vw,3rem) 0 1rem }
 .intro p { margin-top:.56rem; font-size:clamp(1rem,1.52vw,1.16rem); color:var(--muted); letter-spacing:-.01em }
 #lookup:not([hidden]) { display:grid; grid-template-columns:43% 57% }
 #lookup {
@@ -130,8 +95,6 @@ main { scroll-margin-top:7rem }
 @media(max-height:21rem) {
   thead th { position:static }
 }
-footer { border-top:1px solid var(--edge); padding:1.8rem 0; color:var(--muted); text-align:center; font-size:.94rem }
-code { font-size:.94em; color:var(--ink); white-space:nowrap }
 dialog { padding:0; background:var(--paper); color:var(--ink); border:1px solid var(--edge); border-radius:1.2rem; max-width:min(94vw,75rem); max-height:95dvh }
 dialog::backdrop { background:#020817c9 }
 .modal-header,.modal-footer { padding:.9rem 1.34rem }
@@ -142,7 +105,6 @@ dialog::backdrop { background:#020817c9 }
 dialog img { width:100%; height:auto; max-height:calc(95dvh - 10rem); min-height:9rem; display:block; object-fit:contain; background:#090e16 }
 html:has(dialog[open]) { overflow:hidden }
 @media(max-width:64rem) {
-  .wrap { width:92% }
   .role-title { font-size:.86rem }
   .plot { padding-right:1.45rem }
   #lookup:not([hidden]) { grid-template-columns:45% 55% }
@@ -161,12 +123,7 @@ html:has(dialog[open]) { overflow:hidden }
   #gain,.next { font-size:.92rem }
 }
 @media(max-width:47rem) {
-  .wrap { width:91% }
-  .bar { min-height:3.8rem }
-  .name { font-size:1.08rem; gap:.35rem }
-  .name img { width:1.7rem; height:1.7rem }
-  nav { font-size:.91rem; gap:1.1rem }
-  .intro { margin:1.78rem 0 1.35rem }
+  .intro { margin:1.78rem 0 .85rem }
   #lookup:not([hidden]) { grid-template-columns:100% }
   #lookup { border-radius:1.18rem; background:radial-gradient(ellipse 100% 64% at 92% 100%,#054ebd,transparent 95%),linear-gradient(134deg,#0c152b,#132753) }
   .calculator { padding:1.5rem 1.45rem 0 }
@@ -201,7 +158,6 @@ html:has(dialog[open]) { overflow:hidden }
   tbody tr { scroll-margin-top:8rem }
 }
 @media(max-width:34rem) {
-  nav a:not(.discord) { display:none }
   .roles a { column-gap:.48rem; padding:.74rem .5rem }
   .medal { width:2.08rem; height:2.08rem }
   .role-title { font-size:.86rem }
@@ -225,15 +181,11 @@ html:has(dialog[open]) { overflow:hidden }
   thead th:nth-child(2) { width:28% }
   thead th:last-child { width:32% }
   .calculator { padding-inline:.95rem }
-  .name { font-size:1rem }
-  nav { font-size:.86rem }
 }
 @media(forced-colors:active) {
   .stepper,.roles li,.back,#close { border:1px solid CanvasText }
   #curve,.medal { forced-color-adjust:none }
   #curve { background:#0c152b }
-  .icon { stroke:currentColor }
-  a { text-decoration:underline }
 }
 @media print {
   header,footer,#lookup,.table-end,.download,.skip,dialog { display:none!important }

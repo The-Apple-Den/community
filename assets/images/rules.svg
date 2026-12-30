@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 320" fill="none">
+  <defs>
+    <linearGradient id="sky" x1=".12" y1="0" x2=".97" y2=".27">
+      <stop offset="0" stop-color="#032345"/>
+      <stop offset="0.25" stop-color="#023e77"/>
+      <stop offset="0.5" stop-color="#008ddb"/>
+      <stop offset="0.75" stop-color="#1ad6ea"/>
+      <stop offset="1" stop-color="#004ba0"/>
+    </linearGradient>
+    <linearGradient id="crest" x1=".1" y1=".09" x2=".9" y2=".9">
+      <stop offset="0" stop-color="#01376d"/>
+      <stop offset="0.25" stop-color="#026cec"/>
+      <stop offset="0.5" stop-color="#0943aa"/>
+      <stop offset="0.75" stop-color="#00144a"/>
+      <stop offset="1" stop-color="#008ab8"/>
+    </linearGradient>
+    <linearGradient id="glow" x1=".35" y1="0" x2=".76" y2=".72">
+      <stop offset="0" stop-color="#a4fbff"/>
+      <stop offset="0.25" stop-color="#099ede"/>
+      <stop offset="0.5" stop-color="#044193"/>
+      <stop offset="0.75" stop-color="#051340"/>
+      <stop offset="1" stop-color="#0b4ebc"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".21" y1="0" x2=".65" y2="1">
+      <stop offset="0" stop-color="#e8ffff" stop-opacity="0.89"/>
+      <stop offset="0.24" stop-color="#7bfaff" stop-opacity="0.83"/>
+      <stop offset="0.48" stop-color="#13b8ff" stop-opacity="0.63"/>
+      <stop offset="0.79" stop-color="#144cc8" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#99faff" stop-opacity="0.74"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.22" stop-color="#fff" stop-opacity="0.36"/>
+      <stop offset="0.43" stop-color="#fff" stop-opacity="0.92"/>
+      <stop offset="0.7" stop-color="#fff" stop-opacity="0.23"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.87"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8fbff"/>
+      <stop offset="0.5" stop-color="#fff"/>
+      <stop offset="1" stop-color="#95ecff"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#032345"/>
+      <stop offset="1" stop-color="#032345" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".6" y2=".87">
+      <stop stop-color="white" stop-opacity=".1"/>
+      <stop offset=".68" stop-color="white" stop-opacity=".03"/>
+      <stop offset="1" stop-color="white" stop-opacity=".72"/>
+    </linearGradient>
+    <path id="shape" d="M128 10C94 32 50 39 23 44v67q0 85 105 136 105-51 105-136V44c-27-5-71-12-105-34Z"/>
+    <clipPath id="clip"><use href="#shape"/></clipPath>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <rect width="740" height="320" fill="url(#sky)"/>
+  <rect width="180" height="320" fill="url(#fade)"/>
+  <path d="M64-160C91 110 247 179 408 189Q661 199 760-119Z" fill="url(#shine)" stroke="url(#rim)" stroke-opacity=".5"/>
+  <path d="M110 340C273 272 305 92 532 27Q663-12 784 72V340Z" fill="url(#crest)" stroke="url(#rim)" stroke-opacity=".8"/>
+  <path d="M160 355C320 275 348 80 568 38Q675 16 755 68L790 149C560 109 420 330 352 360Z" fill="url(#shine)" opacity=".54"/>
+  <path d="M217 394C390 311 480 63 774 130V387Z" fill="url(#glow)" stroke="url(#rim)" stroke-opacity=".59"/>
+  <path d="M437 377Q533 123 805 148L803 329Z" fill="url(#shine)" opacity=".36"/>
+  <g transform="translate(355 28) scale(1.02)">
+    <use href="#shape" fill="#07021e" opacity=".4" filter="url(#blur)" transform="translate(4 13)"/>
+    <use href="#shape" fill="url(#glass)"/>
+    <g clip-path="url(#clip)">
+      <path d="M-5 255C76 119 155 82 285 83L293 5H-3Z" fill="url(#shine)" opacity=".9"/>
+      <path d="M-4 270Q69 131 250 119Q105 161 70 272Z" fill="url(#rim)" opacity=".29"/>
+      <path d="M32 250Q123 135 263 134V278Z" fill="url(#shine)" opacity=".32"/>
+      <use href="#shape" stroke="#fff" stroke-width="18" opacity=".11"/>
+    </g>
+    <use href="#shape" stroke="url(#rim)" stroke-width="2.4"/>
+    <path d="M77 118l35 35 70-75" stroke="#052263" stroke-opacity=".26" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(0 4)"/>
+    <path d="M77 118l35 35 70-75" stroke="url(#ice)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>

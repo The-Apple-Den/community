@@ -1,6 +1,14 @@
 # The Apple Den
 
-Community resources for The Apple Den Discord server.
+Public guides for Brandon Butch’s Discord community. Start with [Server Information](https://the-apple-den.github.io/community/).
+
+| Guide | Read online | Offline copy |
+| --- | --- | --- |
+| Information | [Server Information](https://the-apple-den.github.io/community/) | [Tagged PDF](https://the-apple-den.github.io/community/pdf/information.pdf) |
+| Rules | [Server Rules](https://the-apple-den.github.io/community/rules/) · [Reports and appeals](https://the-apple-den.github.io/community/rules/#rule-9) | [Tagged PDF](https://the-apple-den.github.io/community/pdf/rules.pdf) |
+| XP | [XP by Level](https://the-apple-den.github.io/community/xp/) | [Plain text](assets/data/xp-by-level.txt) |
+
+Discord channel links open the server for members. All three HTML guides are readable without JavaScript.
 
 ## XP by level
 
@@ -23,3 +31,14 @@ Each level takes more experience points (XP) than the last. The table shows the 
 ![The XP curve steepens as levels rise. Reaching level 125 takes nearly twice the total XP needed for level 100.](assets/images/xp-by-level.png)
 
 The totals follow [Carl-bot’s leveling formula](https://docs.carl.gg/#/levels).
+
+## Maintaining these guides
+
+GitHub Pages serves this repository as static files. No build step is required. To preview a change, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and visit [the local site](http://127.0.0.1:8000/).
+
+1. Update `index.html` or `rules/index.html` alongside its tagged PDF in `pdf/`. Keep the public filenames and section IDs stable so existing Discord links continue to work.
+2. Compare the wording, roles, dates and destinations with the approved server messages. Check the PDF tags, reading order, bookmarks and links after every export.
+3. Test keyboard navigation, phone widths, light and dark themes, the [suggestions section](https://the-apple-den.github.io/community/#get-involved), and [Rule 9](https://the-apple-den.github.io/community/rules/#rule-9). Check XP lookup and milestone links whenever shared styles change.
+4. Review the staged files for public release. Keep private exports, moderation settings, credentials and staff notes out of this repository. After deployment, open the published links and check both downloads.
+
+The shared navigation and page styles live in `assets/site.css`. The guide layout and section navigation use `assets/guides.css` and `assets/guides.js`. The XP lookup reads its values directly from the table in `xp/index.html`.
