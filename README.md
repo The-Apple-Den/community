@@ -12,6 +12,8 @@ Discord channel links open the server for members. The guides and gallery work w
 
 ## [Contributions](https://the-apple-den.github.io/community/contributions/)
 
+The bot cards use the original [AppleUp website logo](https://appleup.prowebio.com/) and the white emblem from the [RaidProtect press kit](https://raidprotect.bot/en/press). Keep these images unmodified in `assets/images/bots/`. Each heading already names the bot, so its logo has an empty text alternative.
+
 | Contribution | Creator | File or website |
 | --- | --- | --- |
 | [AppleUp](https://the-apple-den.github.io/community/contributions/#appleup) | [Mark](https://discord.com/users/321503780895981569) · `@markwwd` · Discord ID `321503780895981569` | [AppleUp website](https://appleup.prowebio.com/) |
