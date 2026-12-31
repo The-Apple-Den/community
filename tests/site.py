@@ -20,7 +20,7 @@ BOT_LOGOS = {
 }
 CONTRIBUTIONS = {
     ART_ID: ("Wishing You an Amazing 27", "P L A I D @plaid_xenon", "1274640856074424393", BASE + ART_FILE),
-    "appleup": ("AppleUp", "Mark @markwwd", "321503780895981569", "https://appleup.prowebio.com/"),
+    "appleup": ("AppleUp", "Mark @markwwd", "321503780895981569", "https://appleup.app/"),
     "raidprotect": ("RaidProtect", "Zallom @Zallom", "268108606027726849", "https://raidprotect.bot/en"),
 }
 PAGES = {
