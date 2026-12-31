@@ -14,6 +14,10 @@ BASE = "https://the-apple-den.github.io/community/"
 ART_ID = "wishing-you-an-amazing-27"
 ART_FILE = f"assets/contributions/1274640856074424393/{ART_ID}.png"
 ART_SHA256 = "b4d419e78f1060f2fafb8a1ac5b1af70e0675cf647fa7bb1cb84c74679a75f0d"
+BOT_LOGOS = {
+    "appleup": ("128", "128", "1528ea8cbf551fb2d7af7fdc5e9170bf78ea2b5392483e12a72032b7a42c21c0"),
+    "raidprotect": ("1024", "1047", "4d0ef967ab45e00e5a5910f83b1a948f33f7216a64b3d6e3b3c6093978451f49"),
+}
 CONTRIBUTIONS = {
     ART_ID: ("Wishing You an Amazing 27", "P L A I D @plaid_xenon", "1274640856074424393", BASE + ART_FILE),
     "appleup": ("AppleUp", "Mark @markwwd", "321503780895981569", "https://appleup.prowebio.com/"),
@@ -43,6 +47,7 @@ class Page(HTMLParser):
         self.article = self.link = None
         self.headings, self.link_text = defaultdict(str), defaultdict(str)
         self.primary_links = {}
+        self.logos = set()
         self.h1 = self.current = 0
         self.canonical = None
         self.feed(local_file(path).read_text(encoding="utf-8-sig"))
@@ -65,6 +70,15 @@ class Page(HTMLParser):
             self.in_heading = True
         if tag == "img":
             require("alt" in a, f"{self.path} image without alt")
+            if self.path == "contributions/" and self.article in BOT_LOGOS:
+                w, h, digest = BOT_LOGOS[self.article]
+                file = f"assets/images/bots/{self.article}.png"
+                require(self.article not in self.logos and urljoin(BASE + self.path, a.get("src", "")) == BASE + file,
+                        f"Check {self.article} logo placement")
+                require((a["alt"], a.get("width"), a.get("height")) == ("", w, h),
+                        f"Keep {self.article} decorative beside its heading and preserve proportions")
+                require(sha256(local_file(file).read_bytes()).hexdigest() == digest, f"Changed original {file}")
+                self.logos.add(self.article)
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical = a["href"]
         if a.get("aria-current") == "page":
@@ -142,6 +156,7 @@ def check_site():
         require(gallery.primary_links.get(article) == url and gallery.link_text[article, url].strip(),
                 f"{article} missing or incorrect primary link")
     require(gallery.art_image, f"{ART_ID} missing artwork")
+    require(gallery.logos == set(BOT_LOGOS), "Missing bot logo")
     require(sha256(local_file(ART_FILE).read_bytes()).hexdigest() == ART_SHA256, f"Changed original {ART_FILE}")
     for route in sorted(files):
         f = local_file(route)

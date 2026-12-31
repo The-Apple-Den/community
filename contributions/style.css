@@ -35,7 +35,9 @@ article {
   background:linear-gradient(140deg,#ffffff70,#ffffff14 57%,#ffffff2e);
   box-shadow:0 .6rem 1.3rem #04295b30,inset 0 2px 5px #ffffff30
 }
-.glass svg { width:65%; filter:drop-shadow(0 3px 5px #05305b35) }
+.glass img { display:block; width:77%; height:auto }
+#raidprotect .glass { background:linear-gradient(140deg,#063c5680,#07334d4a) }
+#raidprotect .glass img { width:65% }
 .details { flex:1; display:flex; flex-direction:column; padding:clamp(1.25rem,2.35vw,1.85rem); padding-bottom:.2rem; overflow-wrap:anywhere }
 h3 { font-size:clamp(1.65rem,2.5vw,2rem) }
 .creator { margin:.5rem 0 .95rem; display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem .6rem }
