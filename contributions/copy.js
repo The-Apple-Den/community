@@ -1,4 +1,4 @@
-// Keep the full-size file link usable when clipboard access isn't available.
+// Each contribution's primary link also works without clipboard access.
 if (navigator.clipboard?.writeText) {
   for (const file of document.querySelectorAll('.file')) {
     const link = file.querySelector('.original');
@@ -11,10 +11,10 @@ if (navigator.clipboard?.writeText) {
       clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(link.href);
-        status.textContent = 'Image link copied.';
+        status.textContent = 'Link copied.';
         timer = setTimeout(() => { status.textContent = ''; }, 3500);
       } catch {
-        status.textContent = 'Open the image and copy its address from your browser.';
+        status.textContent = 'Open the link and copy its address from your browser.';
       }
     });
   }
