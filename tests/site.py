@@ -1,5 +1,6 @@
 """Run from the public Community checkout. With --live, also compare the deployed files."""
 from argparse import ArgumentParser
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -13,12 +14,16 @@ BASE = "https://the-apple-den.github.io/community/"
 ART_ID = "wishing-you-an-amazing-27"
 ART_FILE = f"assets/contributions/1274640856074424393/{ART_ID}.png"
 ART_SHA256 = "b4d419e78f1060f2fafb8a1ac5b1af70e0675cf647fa7bb1cb84c74679a75f0d"
-ARTIST = "https://discord.com/users/1274640856074424393"
+CONTRIBUTIONS = {
+    ART_ID: ("Wishing You an Amazing 27", "P L A I D @plaid_xenon", "1274640856074424393", BASE + ART_FILE),
+    "appleup": ("AppleUp", "Mark @markwwd", "321503780895981569", "https://appleup.prowebio.com/"),
+    "raidprotect": ("RaidProtect", "Zallom @Zallom", "268108606027726849", "https://raidprotect.bot/en"),
+}
 PAGES = {
     "": "main brandon-butch channels levels premium staff get-involved",
     "rules/": "main rule-1 rule-2 rule-3 rule-4 rule-5 rule-6 rule-7 rule-8 rule-9 disclaimer enforcement",
     "xp/": "main milestones levels " + " ".join(f"level-{n}" for n in range(1, 126)),
-    "contributions/": f"main {ART_ID}",
+    "contributions/": "main " + " ".join(CONTRIBUTIONS),
 }
 DOWNLOADS = {"": "pdf/information.pdf", "rules/": "pdf/rules.pdf", "xp/": "assets/data/xp-by-level.txt"}
 BANNERS = {"assets/images/banners/information.png", "assets/images/banners/rules.png"}
@@ -34,9 +39,10 @@ class Page(HTMLParser):
         self.path = path
         self.ids, self.refs, self.resources = set(), set(), set()
         self.links, self.nav_links = set(), []
-        self.in_nav = self.in_art = self.in_credit = False
-        self.credit = []
-        self.art_link = self.art_image = False
+        self.in_nav = self.in_heading = self.art_image = False
+        self.article = self.link = None
+        self.headings, self.link_text = defaultdict(str), defaultdict(str)
+        self.primary_links = {}
         self.h1 = self.current = 0
         self.canonical = None
         self.feed(local_file(path).read_text(encoding="utf-8-sig"))
@@ -54,7 +60,9 @@ class Page(HTMLParser):
         if tag == "nav":
             self.in_nav = a.get("aria-label") == "Main"
         if tag == "article":
-            self.in_art = a.get("id") == ART_ID
+            self.article = a.get("id")
+        if tag == "h3":
+            self.in_heading = True
         if tag == "img":
             require("alt" in a, f"{self.path} image without alt")
         if tag == "link" and a.get("rel") == "canonical":
@@ -64,37 +72,42 @@ class Page(HTMLParser):
             require(self.in_nav and tag == "a" and a.get("href")
                     and urljoin(BASE + self.path, a["href"]) == BASE + self.path,
                     f"{self.path} incorrect current page")
-        for attr in ("href", "src"):
-            if attr not in a:
-                continue
-            url = urljoin(BASE + self.path, a[attr])
-            if self.in_art and tag == "img" and attr == "src" and url == BASE + ART_FILE:
+        refs = [(attr, a[attr]) for attr in ("href", "src", "xlink:href") if attr in a]
+        refs.extend(("srcset", item.split()[0]) for item in a.get("srcset", "").split(",") if item.strip())
+        for attr, ref in refs:
+            url = urljoin(BASE + self.path, ref)
+            if self.path == "contributions/" and tag in {"img", "source", "image"}:
+                require(url.startswith(BASE), f"External contribution image {url}")
+            if self.article == ART_ID and tag == "img" and attr == "src" and url == BASE + ART_FILE:
                 require(a["alt"] and a["alt"].strip(), f"{ART_ID} needs a description")
                 require(a.get("width") == a.get("height") == "1254", f"{ART_ID} incorrect dimensions")
                 self.art_image = True
             if tag == "a" and attr == "href":
+                self.link = url
                 self.links.add(url)
                 if self.in_nav:
                     self.nav_links.append(url)
-                if self.in_art:
-                    self.in_credit = url == ARTIST
-                    if url == BASE + ART_FILE:
-                        self.art_link = True
+                if self.article and "original" in a.get("class", "").split():
+                    self.primary_links.setdefault(self.article, url)
             if urlsplit(url).netloc == urlsplit(BASE).netloc:
                 require(url.startswith(BASE), f"{self.path} URL outside project path")
                 self.resources.add(url[len(BASE):])
 
     def handle_data(self, data):
-        if self.in_credit:
-            self.credit.append(data)
+        if self.article and self.in_heading:
+            self.headings[self.article] += data
+        if self.article and self.link:
+            self.link_text[self.article, self.link] += data
 
     def handle_endtag(self, tag):
         if tag == "nav":
             self.in_nav = False
         if tag == "article":
-            self.in_art = False
+            self.article = None
+        if tag == "h3":
+            self.in_heading = False
         if tag == "a":
-            self.in_credit = False
+            self.link = None
 
 def local_file(route):
     path = unquote(urlsplit(route).path)
@@ -122,9 +135,13 @@ def check_site():
                         f"{route} broken fragment {resource}")
             files.add(resource.split("#")[0])
     gallery = pages["contributions/"]
-    credit = " ".join("".join(gallery.credit).split())
-    require("P L A I D" in credit and "@plaid_xenon" in credit, f"{ART_ID} missing artist credit or profile link")
-    require(gallery.art_link and gallery.art_image, f"{ART_ID} missing artwork or full-size link")
+    for article, (title, credit, user_id, url) in CONTRIBUTIONS.items():
+        profile = f"https://discord.com/users/{user_id}"
+        require(gallery.headings[article].split() == title.split(), f"{article} incorrect heading")
+        require(gallery.link_text[article, profile].split() == credit.split(), f"{article} incorrect creator credit")
+        require(gallery.primary_links.get(article) == url and gallery.link_text[article, url].strip(),
+                f"{article} missing or incorrect primary link")
+    require(gallery.art_image, f"{ART_ID} missing artwork")
     require(sha256(local_file(ART_FILE).read_bytes()).hexdigest() == ART_SHA256, f"Changed original {ART_FILE}")
     for route in sorted(files):
         f = local_file(route)

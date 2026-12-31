@@ -12,11 +12,13 @@ Discord channel links open the server for members. The guides and gallery work w
 
 ## [Contributions](https://the-apple-den.github.io/community/contributions/)
 
-| Contribution | Creator | Original file |
+| Contribution | Creator | File or website |
 | --- | --- | --- |
-| [Wishing You an Amazing 27](https://the-apple-den.github.io/community/contributions/#wishing-you-an-amazing-27) | [P L A I D](https://discord.com/users/1274640856074424393) · @plaid_xenon · Discord ID `1274640856074424393` | [PNG](https://the-apple-den.github.io/community/assets/contributions/1274640856074424393/wishing-you-an-amazing-27.png) |
+| [AppleUp](https://the-apple-den.github.io/community/contributions/#appleup) | [Mark](https://discord.com/users/321503780895981569) · `@markwwd` · Discord ID `321503780895981569` | [AppleUp website](https://appleup.prowebio.com/) |
+| [RaidProtect](https://the-apple-den.github.io/community/contributions/#raidprotect) | [Zallom](https://discord.com/users/268108606027726849) · `@Zallom` · Discord ID `268108606027726849` | [RaidProtect website](https://raidprotect.bot/en) |
+| [Wishing You an Amazing 27](https://the-apple-den.github.io/community/contributions/#wishing-you-an-amazing-27) | [P L A I D](https://discord.com/users/1274640856074424393) · `@plaid_xenon` · Discord ID `1274640856074424393` | [PNG](https://the-apple-den.github.io/community/assets/contributions/1274640856074424393/wishing-you-an-amazing-27.png) |
 
-Keep original files under `assets/contributions/<Discord ID>/` with a descriptive filename. Give new versions a new filename so existing links keep working. Add an entry to the [gallery](contributions/index.html) and the table above. Include the creator’s preferred credit, a description of the work and a direct file link. Check permission to publish the work and attribution before adding it.
+Keep original files under `assets/contributions/<Discord ID>/` with a descriptive filename. Give new versions a new filename so existing links keep working. Add an entry to the [gallery](contributions/index.html) and the table above. Include the creator’s preferred credit, a description of the work and a direct file or project link. Check permission to publish the work and attribution before adding it.
 
 ## XP by level
 

@@ -1,47 +1,85 @@
-main { padding-block:clamp(2rem,4vw,3.65rem) clamp(2.5rem,5vw,5rem) }
-.intro { color:var(--muted); font-size:clamp(1.03rem,1.6vw,1.2rem); margin:.65rem 0 2rem; text-wrap:pretty }
+main { padding-block:clamp(1.75rem,3.3vw,3rem) clamp(2.5rem,5vw,4.5rem) }
+.intro { color:var(--muted); font-size:clamp(1.03rem,1.6vw,1.2rem); margin-top:.6rem; text-wrap:pretty }
+section { margin-top:clamp(1.8rem,3.5vw,2.6rem) }
+h2 { margin-bottom:1rem; font-size:clamp(1.23rem,2vw,1.48rem); letter-spacing:-.025em }
+.gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.2rem,2.4vw,1.8rem) }
 article {
-  display:grid; grid-template-columns:46% minmax(0,1fr); align-items:center;
-  padding:clamp(.85rem,1.7vw,1.25rem); gap:clamp(1.75rem,5.4vw,4.6rem);
-  border:1px solid var(--edge); background:var(--paper); border-radius:1.55rem; box-shadow:var(--line);
-  scroll-margin-top:1rem
+  display:flex; flex-direction:column; min-width:0; border:1px solid var(--edge);
+  background:var(--paper); border-radius:1.4rem; box-shadow:var(--line); scroll-margin-top:1rem
 }
-article + article { margin-top:2rem }
-.work { width:100%; height:auto; border-radius:.92rem; display:block }
-.details { padding:1.7rem clamp(.75rem,4vw,3.2rem) 1.7rem 0 }
-.kind { font-size:.83rem; color:var(--link); text-transform:uppercase; letter-spacing:.1em; font-weight:700 }
-h2 { margin:.6rem 0 1rem; font-size:clamp(1.85rem,3.35vw,2.75rem); line-height:1.07 }
-.creator { font-size:1.08rem; color:var(--muted) }
-.creator a { font-weight:670; text-decoration:none }
+.illustration {
+  position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden;
+  height:clamp(9.5rem,14vw,11.5rem); border-radius:1.34rem 1.34rem 0 0;
+  background:radial-gradient(85% 150% at 91% 8%,#74daff,transparent 72%),
+    radial-gradient(66% 145% at 3% 80%,#5953df,transparent 90%),linear-gradient(100deg,#29228b,#1966ce)
+}
+#raidprotect .illustration {
+  background:radial-gradient(85% 150% at 91% 8%,#62f4c8,transparent 72%),
+    radial-gradient(65% 145% at 3% 80%,#095e7b,transparent 90%),linear-gradient(100deg,#053c57,#06837e)
+}
+.illustration::before,.illustration::after {
+  content:""; position:absolute; z-index:-1; border-radius:50%; border:1px solid #ffffff54;
+  box-shadow:inset 0 -1rem 3rem #ffffff15,0 1rem 4rem #051e531c
+}
+.illustration::before {
+  width:125%; height:215%; top:-142%; left:-41%; transform:rotate(-16deg);
+  background:linear-gradient(115deg,#ffffff05,#ffffff33)
+}
+.illustration::after {
+  width:115%; height:210%; bottom:-151%; right:-33%; transform:rotate(-18deg);
+  background:linear-gradient(120deg,#04185340,#ffffff12)
+}
+.glass {
+  display:grid; place-items:center; width:clamp(5.75rem,8vw,6.9rem); aspect-ratio:1;
+  color:#fff; border:1px solid #ffffff99; border-radius:29%;
+  background:linear-gradient(140deg,#ffffff70,#ffffff14 57%,#ffffff2e);
+  box-shadow:0 .6rem 1.3rem #04295b30,inset 0 2px 5px #ffffff30
+}
+.glass svg { width:65%; filter:drop-shadow(0 3px 5px #05305b35) }
+.details { flex:1; display:flex; flex-direction:column; padding:clamp(1.25rem,2.35vw,1.85rem); padding-bottom:.2rem; overflow-wrap:anywhere }
+h3 { font-size:clamp(1.65rem,2.5vw,2rem) }
+.creator { margin:.5rem 0 .95rem; display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem .6rem }
+.creator a { color:var(--link); font-weight:670; text-decoration:none }
 .creator a:hover { text-decoration:underline }
-.creator span { display:inline-block; margin-left:.32rem; color:var(--muted); font-weight:450 }
-.file { margin-top:clamp(1.4rem,3.4vw,2.4rem); border-top:1px solid var(--edge); padding-top:1.55rem;
-  font-size:.95rem; color:var(--muted) }
-.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem 1.3rem; margin-top:1rem }
-.actions > :not([hidden]) { display:inline-flex; align-items:center; gap:.45rem; min-height:2.85rem; font-weight:620; border-radius:.77rem }
-.original { background:var(--link); padding:.66rem 1rem; color:var(--paper); text-decoration:none }
+.creator span { display:inline-block; color:var(--muted); font-weight:450 }
+.creator a span { margin-left:.16em }
+.role { border-left:1px solid var(--edge); padding-left:.6rem; font-size:.95rem }
+.about { margin:0 0 1.4rem; text-wrap:pretty; line-height:1.6 }
+.file { margin-top:auto; border-top:1px solid var(--edge); padding-top:1.15rem; font-size:.95rem }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1.2rem }
+.actions > :not([hidden]) { display:inline-flex; align-items:center; gap:.42rem; min-height:2.8rem; font-weight:620; border-radius:.75rem }
+.original { background:var(--link); padding:.65rem .98rem; color:var(--paper); text-decoration:none }
 .original:hover,.actions button:hover { text-decoration:underline; text-underline-offset:.2rem }
 .actions button { color:var(--link) }
-[role="status"] { margin-top:.65rem; min-height:1.52em; color:var(--ink) }
-@media(max-width:52rem) {
-  .details { padding-right:.5rem }
-  article { gap:1.5rem }
-  .actions { gap:.5rem .85rem }
+[role="status"] { margin-top:.2rem; min-height:1.5em; color:var(--ink) }
+.art { flex-direction:row; align-items:center; padding:1rem; gap:.5rem }
+.work { width:clamp(12rem,18vw,14rem); height:auto; border-radius:.86rem; display:block }
+.art h3 { font-size:clamp(1.3rem,2.2vw,1.65rem) }
+.art .details { padding-block:1rem 0; min-width:0 }
+.art .about { font-size:.96rem; color:var(--muted); margin-bottom:1rem }
+.art .file { border-top:none; padding-top:0 }
+@media(max-width:59rem) {
+  .actions { column-gap:.85rem }
+  .actions > :not([hidden]) { font-size:.9rem }
 }
-@media(max-width:46rem) {
-  article { display:block; max-width:33rem; margin-inline:auto }
-  .details { padding:1.4rem .55rem 0 }
-  .intro { margin-bottom:1.4rem }
+@media(max-width:54rem) {
+  main.wrap { max-width:36rem }
+  .gallery { grid-template-columns:minmax(0,1fr) }
+  .art { display:grid; grid-template-columns:6rem minmax(0,1fr); align-items:start; gap:1rem }
+  .work { width:100% }
+  .art .details { padding:0 }
 }
-@media(max-width:25rem) {
+@media(max-width:31rem) {
   .actions > :not([hidden]) { justify-content:center; width:100% }
-  .creator span { margin:0 }
+  .art { display:block; padding:1.25rem 1.25rem 0 }
+  .work { width:9rem; margin-bottom:1.1rem }
+  .role { width:100%; padding:0; border:none }
 }
 @media(forced-colors:active) {
-  .actions > :not([hidden]) { border:1px solid ButtonText }
+  .actions > :not([hidden]),.glass { border:1px solid ButtonText }
   .creator a { text-decoration:underline }
 }
 @media print {
   article { break-inside:avoid }
-  .actions,[role="status"] { display:none }
+  .actions,.illustration,[role="status"] { display:none }
 }
