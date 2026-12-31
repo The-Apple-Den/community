@@ -46,7 +46,8 @@ h3 { font-size:clamp(1.65rem,2.5vw,2rem) }
 .creator span { display:inline-block; color:var(--muted); font-weight:450 }
 .creator a span { margin-left:.16em }
 .role { border-left:1px solid var(--edge); padding-left:.6rem; font-size:.95rem }
-.about { margin:0 0 1.4rem; text-wrap:pretty; line-height:1.6 }
+.about,.thanks { margin:0 0 1.4rem; text-wrap:pretty; line-height:1.6 }
+.gallery .about { margin-bottom:.75rem }
 .file { margin-top:auto; border-top:1px solid var(--edge); padding-top:1.15rem; font-size:.95rem }
 .actions { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1.2rem }
 .actions > :not([hidden]) { display:inline-flex; align-items:center; gap:.42rem; min-height:2.8rem; font-weight:620; border-radius:.75rem }
