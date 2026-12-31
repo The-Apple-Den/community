@@ -12,11 +12,11 @@ Discord channel links open the server for members. The guides and gallery work w
 
 ## [Contributions](https://the-apple-den.github.io/community/contributions/)
 
-The bot cards use the original [AppleUp website logo](https://appleup.prowebio.com/) and the white emblem from the [RaidProtect press kit](https://raidprotect.bot/en/press). Keep these images unmodified in `assets/images/bots/`. Each heading already names the bot, so its logo has an empty text alternative.
+The bot cards use the original [AppleUp logo](assets/images/bots/appleup.png) from `appleup.prowebio.com` and the white emblem from the [RaidProtect press kit](https://raidprotect.bot/en/press). Keep these images unmodified in `assets/images/bots/`. Each heading already names the bot, so its logo has an empty text alternative.
 
 | Contribution | Creator | File or website |
 | --- | --- | --- |
-| [AppleUp](https://the-apple-den.github.io/community/contributions/#appleup) | [Mark](https://discord.com/users/321503780895981569) · `@markwwd` · Discord ID `321503780895981569` | [AppleUp website](https://appleup.prowebio.com/) |
+| [AppleUp](https://the-apple-den.github.io/community/contributions/#appleup) | [Mark](https://discord.com/users/321503780895981569) · `@markwwd` · Discord ID `321503780895981569` | [AppleUp website](https://appleup.app/) |
 | [RaidProtect](https://the-apple-den.github.io/community/contributions/#raidprotect) | [Zallom](https://discord.com/users/268108606027726849) · `@Zallom` · Discord ID `268108606027726849` | [RaidProtect website](https://raidprotect.bot/en) |
 | [Wishing You an Amazing 27](https://the-apple-den.github.io/community/contributions/#wishing-you-an-amazing-27) | [P L A I D](https://discord.com/users/1274640856074424393) · `@plaid_xenon` · Discord ID `1274640856074424393` | [PNG](https://the-apple-den.github.io/community/assets/contributions/1274640856074424393/wishing-you-an-amazing-27.png) |
 
