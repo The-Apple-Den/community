@@ -45,11 +45,11 @@ def inspect_pdf(reader):
     return annots
 
 
-routes = ['','rules/','xp/']
+routes = ['','rules/','xp/','contributions/']
 docs = {route:html.fromstring((args.community / route / 'index.html').read_text(encoding='utf-8-sig')) for route in routes}
 for route, tree in docs.items():
     stem = route.rstrip('/') or 'information'
-    if stem == 'xp':
+    if stem not in ('information','rules'):
         continue
     url = base + route
     ids = Counter(tree.xpath('//@id'))

@@ -1,0 +1,47 @@
+main { padding-block:clamp(2rem,4vw,3.65rem) clamp(2.5rem,5vw,5rem) }
+.intro { color:var(--muted); font-size:clamp(1.03rem,1.6vw,1.2rem); margin:.65rem 0 2rem; text-wrap:pretty }
+article {
+  display:grid; grid-template-columns:46% minmax(0,1fr); align-items:center;
+  padding:clamp(.85rem,1.7vw,1.25rem); gap:clamp(1.75rem,5.4vw,4.6rem);
+  border:1px solid var(--edge); background:var(--paper); border-radius:1.55rem; box-shadow:var(--line);
+  scroll-margin-top:1rem
+}
+article + article { margin-top:2rem }
+.work { width:100%; height:auto; border-radius:.92rem; display:block }
+.details { padding:1.7rem clamp(.75rem,4vw,3.2rem) 1.7rem 0 }
+.kind { font-size:.83rem; color:var(--link); text-transform:uppercase; letter-spacing:.1em; font-weight:700 }
+h2 { margin:.6rem 0 1rem; font-size:clamp(1.85rem,3.35vw,2.75rem); line-height:1.07 }
+.creator { font-size:1.08rem; color:var(--muted) }
+.creator a { font-weight:670; text-decoration:none }
+.creator a:hover { text-decoration:underline }
+.creator span { display:inline-block; margin-left:.32rem; color:var(--muted); font-weight:450 }
+.file { margin-top:clamp(1.4rem,3.4vw,2.4rem); border-top:1px solid var(--edge); padding-top:1.55rem;
+  font-size:.95rem; color:var(--muted) }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem 1.3rem; margin-top:1rem }
+.actions > :not([hidden]) { display:inline-flex; align-items:center; gap:.45rem; min-height:2.85rem; font-weight:620; border-radius:.77rem }
+.original { background:var(--link); padding:.66rem 1rem; color:var(--paper); text-decoration:none }
+.original:hover,.actions button:hover { text-decoration:underline; text-underline-offset:.2rem }
+.actions button { color:var(--link) }
+[role="status"] { margin-top:.65rem; min-height:1.52em; color:var(--ink) }
+@media(max-width:52rem) {
+  .details { padding-right:.5rem }
+  article { gap:1.5rem }
+  .actions { gap:.5rem .85rem }
+}
+@media(max-width:46rem) {
+  article { display:block; max-width:33rem; margin-inline:auto }
+  .details { padding:1.4rem .55rem 0 }
+  .intro { margin-bottom:1.4rem }
+}
+@media(max-width:25rem) {
+  .actions > :not([hidden]) { justify-content:center; width:100% }
+  .creator span { margin:0 }
+}
+@media(forced-colors:active) {
+  .actions > :not([hidden]) { border:1px solid ButtonText }
+  .creator a { text-decoration:underline }
+}
+@media print {
+  article { break-inside:avoid }
+  .actions,[role="status"] { display:none }
+}

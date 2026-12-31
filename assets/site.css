@@ -45,13 +45,17 @@ header { background:var(--nav); border-bottom:1px solid var(--edge) }
 footer { border-top:1px solid var(--edge); padding:1.8rem 0; color:var(--muted); text-align:center; font-size:.94rem }
 code { font-size:.94em; color:var(--ink); white-space:nowrap }
 @media(max-width:64rem) { .wrap { width:92% } }
-@media(max-width:47rem) {
+@media(max-width:56rem) {
   .wrap { width:91% }
   .bar { flex-wrap:wrap; gap:0 .6rem; padding-top:.36rem }
   .name { font-size:1.08rem; gap:.35rem; min-height:2.75rem }
   .name img { width:1.7rem; height:1.7rem }
-  .site-links { order:1; width:100%; justify-content:space-between; gap:0 .75rem; font-size:.93rem; flex-wrap:wrap }
+  .site-links { order:1; width:100%; justify-content:space-between; gap:0 .5rem; font-size:.93rem; flex-wrap:wrap }
   .discord { font-size:.91rem }
+}
+@media(max-width:26rem) {
+  .site-links { display:grid; grid-template-columns:1fr 1fr }
+  .site-links a { justify-self:center }
 }
 @media(max-width:23rem) {
   .name { font-size:1rem }
