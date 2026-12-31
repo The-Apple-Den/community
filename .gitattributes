@@ -1,2 +1,3 @@
 # Keep published downloads byte-for-byte identical across platforms.
 *.pdf binary
+*.png binary

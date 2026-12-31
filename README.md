@@ -8,7 +8,15 @@ Public guides for Brandon Butch’s Discord community. Start with [Server Inform
 | Rules | [Server Rules](https://the-apple-den.github.io/community/rules/) · [Reports and appeals](https://the-apple-den.github.io/community/rules/#rule-9) | [Tagged PDF](https://the-apple-den.github.io/community/pdf/rules.pdf) |
 | XP | [XP by Level](https://the-apple-den.github.io/community/xp/) | [Plain text](assets/data/xp-by-level.txt) |
 
-Discord channel links open the server for members. All three HTML guides are readable without JavaScript.
+Discord channel links open the server for members. The guides and gallery work without JavaScript.
+
+## [Contributions](https://the-apple-den.github.io/community/contributions/)
+
+| Contribution | Creator | Original file |
+| --- | --- | --- |
+| [Wishing You an Amazing 27](https://the-apple-den.github.io/community/contributions/#wishing-you-an-amazing-27) | [P L A I D](https://discord.com/users/1274640856074424393) · @plaid_xenon · Discord ID `1274640856074424393` | [PNG](https://the-apple-den.github.io/community/assets/contributions/1274640856074424393/wishing-you-an-amazing-27.png) |
+
+Keep original files under `assets/contributions/<Discord ID>/` with a descriptive filename. Give new versions a new filename so existing links keep working. Add an entry to the [gallery](contributions/index.html) and the table above. Include the creator’s preferred credit, a description of the work and a direct file link. Check permission to publish the work and attribution before adding it.
 
 ## XP by level
 
@@ -36,7 +44,7 @@ The totals follow [Carl-bot’s leveling formula](https://docs.carl.gg/#/levels)
 
 GitHub Pages serves this repository as static files. No build step is required. To preview a change, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and visit [the local site](http://127.0.0.1:8000/).
 
-1. Create a branch from `main`. Update `index.html` or `rules/index.html` alongside its tagged PDF in `pdf/`. Keep the public filenames and section IDs stable so existing Discord links continue to work.
+1. Create a branch from `main`. When Information or Rules wording changes, update the matching tagged PDF in `pdf/`. Keep the main navigation consistent on all four pages and keep public filenames and section IDs stable so existing Discord links continue to work.
 2. Compare the wording, roles, dates and destinations with the approved server messages. Check the PDF tags, reading order, bookmarks and links after every export.
 3. Test keyboard navigation, phone widths, light and dark themes, the [suggestions section](https://the-apple-den.github.io/community/#get-involved), and [Rule 9](https://the-apple-den.github.io/community/rules/#rule-9). Check XP lookup and milestone links whenever shared styles change.
 4. Review the staged files for public release. Keep private exports, moderation settings, credentials and staff notes out of this repository.
